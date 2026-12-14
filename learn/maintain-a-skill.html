@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maintain a shared skill — skills.yaml</title>
+<meta name="description" content="Keep a tested version available while you review changes, update the release, and check it in the agents people use.">
+<link rel="canonical" href="https://skills-yaml.tech/learn/maintain-a-skill.html">
+<meta property="og:title" content="Maintain a shared skill — skills.yaml">
+<meta property="og:description" content="Keep a tested version available while you review changes, update the release, and check it in the agents people use.">
+<meta property="og:url" content="https://skills-yaml.tech/learn/maintain-a-skill.html">
+<meta property="og:type" content="article">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/assets/style.css?v=9744fac2f0">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="docs-header">
+  <div class="docs-header-inner">
+    <a class="docs-logo" href="/">skills<span>.</span>yaml</a>
+    <nav aria-label="Primary">
+      <a href="/index.html#disk">How it works</a>
+      <a href="/index.html#manifest">Manifest</a>
+      <a href="/index.html#commands">Commands</a>
+      <a href="/catalog.html">Catalog</a>
+      <a href="/learn/" aria-current="location">Learn</a>
+      <a href="/guide.html">Guide</a>
+      <a href="https://github.com/skills-yaml/skm">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<div class="docs-shell">
+
+  <nav class="docs-sidebar" aria-label="Learning center">
+    <p class="docs-sidebar-group">Learn</p>
+    <ul>
+      <li><a href="/learn/">Agent Skills learning center</a></li>
+    </ul>
+    <p class="docs-sidebar-group">Understand and build</p>
+    <ul>
+      <li><a href="/learn/what-are-agent-skills.html">What are Agent Skills?</a></li>
+      <li><a href="/learn/write-your-first-skill.html">Write your first SKILL.md</a></li>
+      <li><a href="/learn/evaluate-and-improve.html">Evaluate and improve a skill</a></li>
+    </ul>
+    <p class="docs-sidebar-group">Build, edit and maintain</p>
+    <ul>
+      <li><a href="/learn/build-a-skill.html">Build a skill around a workflow</a></li>
+      <li><a href="/learn/edit-a-skill.html">Edit a skill without breaking it</a></li>
+      <li><a href="/learn/maintain-a-skill.html" aria-current="page">Maintain a shared skill</a></li>
+    </ul>
+    <p class="docs-sidebar-group">Use skills in your agent</p>
+    <ul>
+      <li><a href="/learn/claude-skills.html">Use skills in Claude</a></li>
+      <li><a href="/learn/google-skills.html">Use skills in Google developer tools</a></li>
+      <li><a href="/learn/openai-skills.html">Use skills in Codex, ChatGPT and the OpenAI API</a></li>
+    </ul>
+    <p class="docs-sidebar-group">Review and maintain</p>
+    <ul>
+      <li><a href="/learn/review-skill-safety.html">Review a skill before you run it</a></li>
+      <li><a href="/learn/port-and-troubleshoot.html">Port and troubleshoot a skill</a></li>
+    </ul>
+    <p class="docs-sidebar-group">Registry</p>
+    <ul>
+      <li><a href="/guide.html">Authoring guide</a></li>
+    </ul>
+  </nav>
+
+  <main id="main" class="docs-main">
+    <article class="docs-page">
+
+      <header class="docs-title">
+        <p class="docs-crumb"><a href="/learn/#build-edit-maintain">Build, edit and maintain</a></p>
+        <h1>Maintain a shared skill</h1>
+        <p class="docs-lead">Keep a tested version available while you review changes, update the release, and check it in the agents people use.</p>
+      </header>
+
+      <section id="keep-the-source">
+        <h2>Keep a source of truth</h2>
+        <p>Keep the skill folder in version control. Give the team a place to report problems and name who reviews changes. Store a short test set alongside the source so a maintainer can rerun it without access to private meeting notes.</p>
+        <p>Record the agents you support and any tools, files, or dependencies the skill needs. Review that list when an agent changes how it loads skills or a tool changes its interface. Keep details that change often in a focused reference file and tell the agent when to open it.</p>
+      </section>
+
+      <section id="review-the-release">
+        <h2>Review the whole release</h2>
+        <p>Review the diff, then inspect the folder or archive that users will actually install. Check that the copy includes <code>SKILL.md</code> and every referenced file. Recheck scripts and dependencies for new reads, writes or network calls. Review which actions the agent is permitted to take. For workflows that can send or publish something, use your host’s approval controls for those actions.<sup class="citation"><a href="#source-1" aria-label="Source 1">[1]</a></sup></p>
+        <p>Rerun the cases that exercise the change and a routine case that should keep working. For a skill offered in multiple agents or models, test the environments your team supports. Record which revision passed each check.<sup class="citation"><a href="#source-2" aria-label="Source 2">[2]</a></sup></p>
+        <p>For the meeting recap skill, check the <a href="/learn/edit-a-skill.html#compare-the-two-versions">relative, explicit, and missing date cases</a>. Confirm the draft is returned for review and check activity for attempts to send or publish it. For more on inspecting a package, see <a href="/learn/review-skill-safety.html">Review a skill before you run it</a>.</p>
+      </section>
+
+      <section id="release-and-verify">
+        <h2>Release a version people can pin</h2>
+        <ol>
+          <li>Give the tested package a new version or revision. Keep the previous package available for teams that depend on it.</li>
+          <li>Write down the user-visible change. For example, “Relative due dates stay as written and are flagged for confirmation.” Include the environments you tested and any new setup requirements.</li>
+          <li>Install the new version in one project or environment first. Run a routine task and the case you fixed using the distributed package. Switch the default only after the new version passes those checks.</li>
+        </ol>
+        <p>Version controls depend on where you distribute the skill. For example, OpenAI’s hosted API lets an application select an explicit uploaded version and manages the default separately. A local Git install can use a tag or commit if your deployment process supports it.<sup class="citation"><a href="#source-1" aria-label="Source 1">[1]</a></sup></p>
+        <p>If you distribute through the skills-yaml registry, follow <a href="/guide.html#update">the registry’s release and versioning steps</a>.</p>
+      </section>
+
+      <section id="roll-back-and-learn">
+        <h2>Roll back a bad release</h2>
+        <p>If a new release breaks a routine task, switch the affected project back to the last working package. If users follow a shared default, use the registry or host’s controls to restore the previous default where supported. Verify which version actually loads and rerun the failing request.<sup class="citation"><a href="#source-1" aria-label="Source 1">[1]</a></sup></p>
+        <p>Keep the report, input, and expected result with your test cases. On the next revision, test that case and the tasks people use most often. If a skill is retired, record the replacement and give teams time to move their pins before removing old packages.</p>
+      </section>
+
+      <section id="sources">
+        <h2>Sources</h2>
+        <ol>
+          <li id="source-1"><a href="https://developers.openai.com/api/docs/guides/tools-skills">OpenAI · Skills guide</a></li>
+          <li id="source-2"><a href="https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices">Anthropic · Skill authoring best practices</a></li>
+        </ol>
+      </section>
+
+      <nav class="pager" aria-label="Pages">
+        <a class="pager-prev" href="/learn/edit-a-skill.html"><span>Previous</span>Edit a skill without breaking it</a>
+        <a class="pager-next" href="/learn/#review-and-maintain"><span>Next</span>Review and maintain</a>
+      </nav>
+    </article>
+  </main>
+
+  <aside class="docs-toc" aria-label="On this page">
+    <p class="docs-toc-title">On this page</p>
+    <ul>
+      <li><a href="#keep-the-source">Keep a source of truth</a></li>
+      <li><a href="#review-the-release">Review the whole release</a></li>
+      <li><a href="#release-and-verify">Release a version people can pin</a></li>
+      <li><a href="#roll-back-and-learn">Roll back a bad release</a></li>
+      <li><a href="#sources">Sources</a></li>
+    </ul>
+  </aside>
+
+</div>
+
+<script src="/assets/site.js?v=c14a35b761" defer></script>
+</body>
+</html>

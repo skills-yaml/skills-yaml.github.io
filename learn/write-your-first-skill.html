@@ -47,6 +47,12 @@
       <li><a href="/learn/write-your-first-skill.html" aria-current="page">Write your first SKILL.md</a></li>
       <li><a href="/learn/evaluate-and-improve.html">Evaluate and improve a skill</a></li>
     </ul>
+    <p class="docs-sidebar-group">Build, edit and maintain</p>
+    <ul>
+      <li><a href="/learn/build-a-skill.html">Build a skill around a workflow</a></li>
+      <li><a href="/learn/edit-a-skill.html">Edit a skill without breaking it</a></li>
+      <li><a href="/learn/maintain-a-skill.html">Maintain a shared skill</a></li>
+    </ul>
     <p class="docs-sidebar-group">Use skills in your agent</p>
     <ul>
       <li><a href="/learn/claude-skills.html">Use skills in Claude</a></li>
@@ -165,7 +171,7 @@ python3 -m venv .skill-validation
         <p>Save a house style guide at <code>release-notes/references/style-guide.md</code>. Add a drafting step that tells the agent when to read it. Link directly from <code>SKILL.md</code> using a path relative to the skill folder.<sup class="citation"><a href="#source-5" aria-label="Source 5">[5]</a></sup></p>
         <pre><code>For customer-facing drafts, read [the style guide](references/style-guide.md) before writing.</code></pre>
         <p>Put reusable templates such as <code>release-template.md</code> in <code>assets/</code>. Use <code>scripts/</code> when the agent needs to run a repeatable check, such as validating draft headings. Give the command, working directory, inputs, and expected result. List any runtime or packages it needs and check that the agent can run it.<sup class="citation"><a href="#source-1" aria-label="Source 1">[1]</a></sup></p>
-        <p>When you want to distribute a tested skill through the registry, use the packaging guide. <a href="/guide.html#package">Package a skill for skills-yaml</a></p>
+        <p>When you have a task you want to turn into a skill, start with <a href="/learn/build-a-skill.html">Build a skill around a workflow</a>. To distribute a tested skill, follow the <a href="/guide.html#package">registry packaging guide</a>.</p>
       </section>
 
       <section id="sources">

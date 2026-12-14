@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edit a skill without breaking it — skills.yaml</title>
+<meta name="description" content="Use a real failure to decide what to change. Check the revised skill against the same requests that the current version handles.">
+<link rel="canonical" href="https://skills-yaml.tech/learn/edit-a-skill.html">
+<meta property="og:title" content="Edit a skill without breaking it — skills.yaml">
+<meta property="og:description" content="Use a real failure to decide what to change. Check the revised skill against the same requests that the current version handles.">
+<meta property="og:url" content="https://skills-yaml.tech/learn/edit-a-skill.html">
+<meta property="og:type" content="article">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/assets/style.css?v=9744fac2f0">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="docs-header">
+  <div class="docs-header-inner">
+    <a class="docs-logo" href="/">skills<span>.</span>yaml</a>
+    <nav aria-label="Primary">
+      <a href="/index.html#disk">How it works</a>
+      <a href="/index.html#manifest">Manifest</a>
+      <a href="/index.html#commands">Commands</a>
+      <a href="/catalog.html">Catalog</a>
+      <a href="/learn/" aria-current="location">Learn</a>
+      <a href="/guide.html">Guide</a>
+      <a href="https://github.com/skills-yaml/skm">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<div class="docs-shell">
+
+  <nav class="docs-sidebar" aria-label="Learning center">
+    <p class="docs-sidebar-group">Learn</p>
+    <ul>
+      <li><a href="/learn/">Agent Skills learning center</a></li>
+    </ul>
+    <p class="docs-sidebar-group">Understand and build</p>
+    <ul>
+      <li><a href="/learn/what-are-agent-skills.html">What are Agent Skills?</a></li>
+      <li><a href="/learn/write-your-first-skill.html">Write your first SKILL.md</a></li>
+      <li><a href="/learn/evaluate-and-improve.html">Evaluate and improve a skill</a></li>
+    </ul>
+    <p class="docs-sidebar-group">Build, edit and maintain</p>
+    <ul>
+      <li><a href="/learn/build-a-skill.html">Build a skill around a workflow</a></li>
+      <li><a href="/learn/edit-a-skill.html" aria-current="page">Edit a skill without breaking it</a></li>
+      <li><a href="/learn/maintain-a-skill.html">Maintain a shared skill</a></li>
+    </ul>
+    <p class="docs-sidebar-group">Use skills in your agent</p>
+    <ul>
+      <li><a href="/learn/claude-skills.html">Use skills in Claude</a></li>
+      <li><a href="/learn/google-skills.html">Use skills in Google developer tools</a></li>
+      <li><a href="/learn/openai-skills.html">Use skills in Codex, ChatGPT and the OpenAI API</a></li>
+    </ul>
+    <p class="docs-sidebar-group">Review and maintain</p>
+    <ul>
+      <li><a href="/learn/review-skill-safety.html">Review a skill before you run it</a></li>
+      <li><a href="/learn/port-and-troubleshoot.html">Port and troubleshoot a skill</a></li>
+    </ul>
+    <p class="docs-sidebar-group">Registry</p>
+    <ul>
+      <li><a href="/guide.html">Authoring guide</a></li>
+    </ul>
+  </nav>
+
+  <main id="main" class="docs-main">
+    <article class="docs-page">
+
+      <header class="docs-title">
+        <p class="docs-crumb"><a href="/learn/#build-edit-maintain">Build, edit and maintain</a></p>
+        <h1>Edit a skill without breaking it</h1>
+        <p class="docs-lead">Use a real failure to decide what to change. Check the revised skill against the same requests that the current version handles.</p>
+      </header>
+
+      <section id="save-the-baseline">
+        <h2>Save the current result</h2>
+        <p>Save the current skill folder or record its revision before editing. Capture one example that fails and one that already works. Record the request, inputs, agent and model, and expected result. If your agent provides activity logs, check which copy of the skill loaded and which files it read.<sup class="citation"><a href="#source-1" aria-label="Source 1">[1]</a></sup></p>
+        <p>In the <a href="/learn/build-a-skill.html#write-the-skill">meeting recap skill</a>, a note says “Maya will draft the invite by next Friday.” The agent gives a calendar date without enough information to calculate it. The skill loaded and found the action. The mistake is in how the instructions handle dates.</p>
+      </section>
+
+      <section id="find-the-right-file">
+        <h2>Change the file that controls the behavior</h2>
+        <p>Use the first thing that went wrong to choose where to edit.<sup class="citation"><a href="#source-1" aria-label="Source 1">[1]</a></sup><sup class="citation"><a href="#source-2" aria-label="Source 2">[2]</a></sup></p>
+        <dl class="fields">
+          <dt>The agent cannot find the skill</dt>
+          <dd>Check where the agent discovers skills, the folder name, and the frontmatter before editing the instructions.</dd>
+          <dt>The agent finds the skill but misses the right requests</dt>
+          <dd>Check whether automatic selection is enabled. Revise the description to name the intended task and its inputs.</dd>
+          <dt>The agent loads the skill but gives the wrong result</dt>
+          <dd>Edit the relevant step or exception in <code>SKILL.md</code>. Update a template or example if it teaches the same behavior.</dd>
+          <dt>A file or helper fails to load</dt>
+          <dd>Check the relative path and whether the file ships with the skill. For a script, also check the command, working directory, dependencies, and permissions.</dd>
+        </dl>
+      </section>
+
+      <section id="make-one-change">
+        <h2>Make one change you can test</h2>
+        <p>Keep the description of <code>meeting-recap</code> as it is. Add a sentence to step 3 that tells the agent what to do when a due date is relative.</p>
+        <div class="code">
+          <div class="code-title">Add to step 3 in SKILL.md<button class="copy" type="button">Copy</button></div>
+          <pre>For relative due dates such as "next Friday", copy the phrase
+from the notes and append "(confirm date)". Leave explicit dates
+as written and keep "TBD" for missing dates.</pre>
+        </div>
+        <p>Check related examples before you test the revision. If a worked example turns “next Friday” into a calendar date, bring it into line with the new rule. When moving a reference, update each instruction that points to it and include the new path in the package.</p>
+      </section>
+
+      <section id="compare-the-two-versions">
+        <h2>Compare the two versions</h2>
+        <p>Run each version in a fresh session with the same model, inputs, and permissions. Select the skill directly when checking the changed step. For automatic selection, repeat a matching request and a nearby unrelated request without naming the skill. Check activation and draft quality separately.<sup class="citation"><a href="#source-1" aria-label="Source 1">[1]</a></sup><sup class="citation"><a href="#source-2" aria-label="Source 2">[2]</a></sup></p>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Due date checks">
+          <table class="dtable">
+            <thead><tr><th scope="col">Note supplied</th><th scope="col">Expected due date</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Maya will draft the invite by next Friday.</th><td>next Friday (confirm date)</td></tr>
+              <tr><th scope="row">Maya will draft the invite by December 18, 2026.</th><td>December 18, 2026</td></tr>
+              <tr><th scope="row">Maya will draft the invite.</th><td>TBD</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>Use each line in a recap request and check that the action stays under <strong>Action items</strong>. Save the failing case as a test the next time you edit. For a fuller check of selection and output across repeated runs, see <a href="/learn/evaluate-and-improve.html">Evaluate and improve a skill</a>.</p>
+      </section>
+
+      <section id="sources">
+        <h2>Sources</h2>
+        <ol>
+          <li id="source-1"><a href="https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices">Anthropic · Skill authoring best practices</a></li>
+          <li id="source-2"><a href="https://developers.openai.com/api/docs/guides/tools-skills">OpenAI · Skills guide</a></li>
+        </ol>
+      </section>
+
+      <nav class="pager" aria-label="Pages">
+        <a class="pager-prev" href="/learn/build-a-skill.html"><span>Previous</span>Build a skill around a workflow</a>
+        <a class="pager-next" href="/learn/maintain-a-skill.html"><span>Next</span>Maintain a shared skill</a>
+      </nav>
+    </article>
+  </main>
+
+  <aside class="docs-toc" aria-label="On this page">
+    <p class="docs-toc-title">On this page</p>
+    <ul>
+      <li><a href="#save-the-baseline">Save the current result</a></li>
+      <li><a href="#find-the-right-file">Change the file that controls the behavior</a></li>
+      <li><a href="#make-one-change">Make one change you can test</a></li>
+      <li><a href="#compare-the-two-versions">Compare the two versions</a></li>
+      <li><a href="#sources">Sources</a></li>
+    </ul>
+  </aside>
+
+</div>
+
+<script src="/assets/site.js?v=c14a35b761" defer></script>
+</body>
+</html>

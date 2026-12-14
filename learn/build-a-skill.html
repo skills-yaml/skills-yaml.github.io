@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build a skill around a workflow — skills.yaml</title>
+<meta name="description" content="Turn a task you repeat into a SKILL.md that another person can use in their agent.">
+<link rel="canonical" href="https://skills-yaml.tech/learn/build-a-skill.html">
+<meta property="og:title" content="Build a skill around a workflow — skills.yaml">
+<meta property="og:description" content="Turn a task you repeat into a SKILL.md that another person can use in their agent.">
+<meta property="og:url" content="https://skills-yaml.tech/learn/build-a-skill.html">
+<meta property="og:type" content="article">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/assets/style.css?v=9744fac2f0">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="docs-header">
+  <div class="docs-header-inner">
+    <a class="docs-logo" href="/">skills<span>.</span>yaml</a>
+    <nav aria-label="Primary">
+      <a href="/index.html#disk">How it works</a>
+      <a href="/index.html#manifest">Manifest</a>
+      <a href="/index.html#commands">Commands</a>
+      <a href="/catalog.html">Catalog</a>
+      <a href="/learn/" aria-current="location">Learn</a>
+      <a href="/guide.html">Guide</a>
+      <a href="https://github.com/skills-yaml/skm">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<div class="docs-shell">
+
+  <nav class="docs-sidebar" aria-label="Learning center">
+    <p class="docs-sidebar-group">Learn</p>
+    <ul>
+      <li><a href="/learn/">Agent Skills learning center</a></li>
+    </ul>
+    <p class="docs-sidebar-group">Understand and build</p>
+    <ul>
+      <li><a href="/learn/what-are-agent-skills.html">What are Agent Skills?</a></li>
+      <li><a href="/learn/write-your-first-skill.html">Write your first SKILL.md</a></li>
+      <li><a href="/learn/evaluate-and-improve.html">Evaluate and improve a skill</a></li>
+    </ul>
+    <p class="docs-sidebar-group">Build, edit and maintain</p>
+    <ul>
+      <li><a href="/learn/build-a-skill.html" aria-current="page">Build a skill around a workflow</a></li>
+      <li><a href="/learn/edit-a-skill.html">Edit a skill without breaking it</a></li>
+      <li><a href="/learn/maintain-a-skill.html">Maintain a shared skill</a></li>
+    </ul>
+    <p class="docs-sidebar-group">Use skills in your agent</p>
+    <ul>
+      <li><a href="/learn/claude-skills.html">Use skills in Claude</a></li>
+      <li><a href="/learn/google-skills.html">Use skills in Google developer tools</a></li>
+      <li><a href="/learn/openai-skills.html">Use skills in Codex, ChatGPT and the OpenAI API</a></li>
+    </ul>
+    <p class="docs-sidebar-group">Review and maintain</p>
+    <ul>
+      <li><a href="/learn/review-skill-safety.html">Review a skill before you run it</a></li>
+      <li><a href="/learn/port-and-troubleshoot.html">Port and troubleshoot a skill</a></li>
+    </ul>
+    <p class="docs-sidebar-group">Registry</p>
+    <ul>
+      <li><a href="/guide.html">Authoring guide</a></li>
+    </ul>
+  </nav>
+
+  <main id="main" class="docs-main">
+    <article class="docs-page">
+
+      <header class="docs-title">
+        <p class="docs-crumb"><a href="/learn/#build-edit-maintain">Build, edit and maintain</a></p>
+        <h1>Build a skill around a workflow</h1>
+        <p class="docs-lead">Turn a task you repeat into a SKILL.md that another person can use in their agent.</p>
+      </header>
+
+      <section id="choose-the-workflow">
+        <h2>Choose one task</h2>
+        <p>Run a real task in your agent before you write the skill. Save the prompt, the result, and the corrections you had to make. Keep the rules you would give again on the next run. Use the same prompt as a baseline when you test the skill.<sup class="citation"><a href="#source-1" aria-label="Source 1">[1]</a></sup></p>
+        <p>For a meeting recap, the task begins with notes supplied by the user. It ends with a draft that separates decisions, actions, and open questions. A proposal stays open until the notes say it was agreed. An action can list an owner and due date only when the notes give them.</p>
+      </section>
+
+      <section id="write-the-skill">
+        <h2>Write the skill</h2>
+        <p>Create <code>meeting-recap/SKILL.md</code>. Use the exact folder name in <code>name</code>. Choose 1 to 64 characters using lowercase letters, digits and single hyphens between words. Write a nonempty <code>description</code> of up to 1,024 characters. State the task in words people use to request it so the agent can decide whether to load the instructions.<sup class="citation"><a href="#source-1" aria-label="Source 1">[1]</a></sup><sup class="citation"><a href="#source-2" aria-label="Source 2">[2]</a></sup></p>
+        <div class="code">
+          <div class="code-title">meeting-recap/SKILL.md<button class="copy" type="button">Copy</button></div>
+          <pre>---
+name: meeting-recap
+description: Draft a meeting recap or action-item summary from supplied notes.
+---
+
+# Draft a meeting recap
+
+1. Ask for the meeting notes if none were supplied. Wait for them.
+2. Put agreed outcomes under "Decisions". Put proposals and
+   unresolved issues under "Open questions".
+3. Under "Action items", use one bullet per confirmed task.
+   Include the task, owner, and due date. Use "TBD" when an
+   owner or due date is missing.
+4. Include all three headings. Write "None recorded" for any
+   empty section.
+5. Return the draft in the conversation for the user to review.</pre>
+        </div>
+        <p>Keep rules that apply to every recap in the body. Give the agent room to phrase the summary, and specify the fields and headings the reader depends on.<sup class="citation"><a href="#source-1" aria-label="Source 1">[1]</a></sup> You can <a href="/learn/write-your-first-skill.html#validate-and-test">check the file format</a> before you install it.</p>
+      </section>
+
+      <section id="add-files">
+        <h2>Add files as the workflow grows</h2>
+        <p>Start with the single file above. Add each supporting file when the workflow has a step that uses it. Name the file in that step and point straight to it with a relative path from <code>SKILL.md</code>. The body should tell the agent when the extra material matters.<sup class="citation"><a href="#source-1" aria-label="Source 1">[1]</a></sup><sup class="citation"><a href="#source-2" aria-label="Source 2">[2]</a></sup></p>
+        <div class="code">
+          <div class="code-title">Example folder after adding supporting files</div>
+          <pre>meeting-recap/
+├── SKILL.md
+├── references/
+│   └── examples.md
+└── assets/
+    └── recap-template.md</pre>
+        </div>
+        <p>Use <code>references/</code> for examples or a glossary, and <code>assets/</code> for files the agent uses as templates. Some packages have a separate <code>templates/</code> folder. This guide keeps templates in <code>assets/</code> so the layout follows the examples in OpenAI’s guide.<sup class="citation"><a href="#source-2" aria-label="Source 2">[2]</a></sup><sup class="citation"><a href="#source-3" aria-label="Source 3">[3]</a></sup></p>
+        <p>Add <code>scripts/</code> if a step needs a repeatable check, such as validating the recap headings. Document how to run it, what it reads, and what it returns on success or failure. Check that the agent’s environment has the required runtime and permissions.<sup class="citation"><a href="#source-1" aria-label="Source 1">[1]</a></sup><sup class="citation"><a href="#source-2" aria-label="Source 2">[2]</a></sup></p>
+      </section>
+
+      <section id="test-the-first-draft">
+        <h2>Test the first draft</h2>
+        <p>Install the folder using <a href="/learn/#use-skills">the instructions for your agent</a>. Try a normal recap request, a recap request with missing notes, and a nearby task such as drafting an agenda. In agents with automatic selection, check whether the recap request loads the skill and the agenda request leaves it alone. Compare each recap with the notes and the result you saved before writing the skill.<sup class="citation"><a href="#source-1" aria-label="Source 1">[1]</a></sup></p>
+        <div class="code">
+          <div class="code-title">Sample request<button class="copy" type="button">Copy</button></div>
+          <pre>Draft a meeting recap from these notes.
+
+We agreed to pilot the new form with five volunteers.
+Maya will draft the invite.
+Arjun will send the survey by December 18, 2026.
+We might add a second team if the pilot goes well.</pre>
+        </div>
+        <p>Expect one decision, two actions, and one open question. Maya’s due date should be <code>TBD</code>, and Arjun’s date should match the notes. When the draft misses a rule, save the input and what you expected before changing the file.</p>
+      </section>
+
+      <section id="sources">
+        <h2>Sources</h2>
+        <ol>
+          <li id="source-1"><a href="https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices">Anthropic · Skill authoring best practices</a></li>
+          <li id="source-2"><a href="https://developers.openai.com/api/docs/guides/tools-skills">OpenAI · Skills guide</a></li>
+          <li id="source-3"><a href="https://www.skillsdirectory.com/docs/skill-file-structure">Skills Directory · Skill File Structure</a></li>
+        </ol>
+      </section>
+
+      <nav class="pager" aria-label="Pages">
+        <a class="pager-prev" href="/learn/write-your-first-skill.html"><span>Previous</span>Write your first SKILL.md</a>
+        <a class="pager-next" href="/learn/edit-a-skill.html"><span>Next</span>Edit a skill without breaking it</a>
+      </nav>
+    </article>
+  </main>
+
+  <aside class="docs-toc" aria-label="On this page">
+    <p class="docs-toc-title">On this page</p>
+    <ul>
+      <li><a href="#choose-the-workflow">Choose one task</a></li>
+      <li><a href="#write-the-skill">Write the skill</a></li>
+      <li><a href="#add-files">Add files as the workflow grows</a></li>
+      <li><a href="#test-the-first-draft">Test the first draft</a></li>
+      <li><a href="#sources">Sources</a></li>
+    </ul>
+  </aside>
+
+</div>
+
+<script src="/assets/site.js?v=c14a35b761" defer></script>
+</body>
+</html>
