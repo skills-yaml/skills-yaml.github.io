@@ -294,6 +294,86 @@ a.card .card-title { color: var(--accent); }
 .preview .pv-source { flex: none; display: inline; font-size: 12.5px; color: var(--accent); }
 .preview .pv-source:hover { text-decoration: underline; }
 
+/* ---------- homepage ---------- */
+
+.home-page .docs-header nav { min-width: 0; overflow-x: auto; scrollbar-width: none; }
+@media (641px <= width <= 740px) {
+  .home-page .docs-header nav { gap: 14px; }
+}
+.home-wrap { width: min(calc(100% - 48px), 70rem); margin-inline: auto; }
+.home-hero {
+  background: radial-gradient(ellipse at 80% 0%, var(--accent-bg), transparent 68%), var(--bg);
+  border-bottom: 1px solid var(--line);
+}
+.home-hero-grid {
+  display: grid; gap: clamp(28px, 6vw, 80px); align-items: center;
+  padding-block: clamp(40px, 7vw, 100px);
+}
+@media (min-width: 850px) {
+  .home-hero-grid { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
+}
+.home-hero h1 {
+  max-width: 14ch; font-size: clamp(2.2rem, 5.3vw, 4.35rem);
+  line-height: 1.07; letter-spacing: -0.045em; text-wrap: balance;
+}
+.home-lead { max-width: 34rem; margin-top: 22px; font-size: 1.12rem; color: var(--text-2); }
+.home-lead code { font-size: 0.91em; color: var(--text); }
+.home-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 25px; }
+.home-button {
+  display: inline-block; padding: 9px 16px; border: 1px solid var(--line);
+  border-radius: 8px; background: var(--bg); color: var(--text); font-size: 15px; font-weight: 600;
+}
+.home-button:hover { border-color: var(--accent); text-decoration: none; }
+.home-button-primary { background: #285ac0; border-color: #285ac0; color: #fff; }
+.home-button-primary:hover { background: #234f9e; border-color: #234f9e; }
+@media (prefers-color-scheme: dark) {
+  .home-button-primary { background: #8bb9ff; border-color: #8bb9ff; color: #121d2c; }
+  .home-button-primary:hover { background: #abcaff; border-color: #abcaff; }
+}
+
+.home-diagram {
+  min-width: 0; width: 100%; max-width: 32rem; margin: 0;
+  padding: clamp(14px, 2.6vw, 28px); border: 1px solid var(--accent-line); border-radius: 16px;
+  background: radial-gradient(var(--accent-line) 1px, transparent 1px) 0 0 / 16px 16px, var(--bg);
+}
+.home-manifest { margin: 0; }
+.home-manifest .code-title { font-weight: 500; color: var(--text); }
+.home-manifest pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.home-install-step { display: grid; justify-items: center; }
+.home-install-step::before, .home-install-step::after {
+  content: ""; width: 1px; height: 14px; background: var(--accent);
+}
+.home-install-step code {
+  padding: 3px 12px; border: 1px solid var(--accent-line); border-radius: 6px;
+  background: var(--accent-bg); color: var(--text); font-size: 13px;
+}
+.home-agents { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.home-agents li {
+  display: grid; place-items: center; padding: 7px 4px; text-align: center;
+  border: 1px solid var(--line); border-radius: 6px; background: var(--bg-2); font-size: 13px;
+}
+.home-diagram figcaption {
+  width: fit-content; margin: 10px auto 0; padding-inline: 6px; text-align: center;
+  background: var(--bg); color: var(--text-2); font-size: 13px;
+}
+
+.home-section {
+  padding-block: clamp(32px, 5vw, 64px); border-bottom: 1px solid var(--line);
+  scroll-margin-top: var(--header);
+}
+.home-section h2 { font-size: clamp(1.55rem, 3vw, 2rem); line-height: 1.25; letter-spacing: -0.025em; }
+.home-parts { margin: 20px 0 0; }
+.home-part { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 19px 20px; }
+.home-part h3 { font-size: 1.16rem; letter-spacing: -0.02em; }
+.home-part p { line-height: 1.6; }
+.home-part a { margin-top: auto; padding-top: 5px; font-size: 14px; font-weight: 600; }
+.docs-title .home-setup-title { margin: 0; font-size: 1.85rem; }
+
+@media (max-width: 640px) {
+  .home-wrap { width: calc(100% - 32px); }
+  .home-page :is(section, .step)[id] { scroll-margin-top: 96px; }
+}
+
 /* ---------- catalog ---------- */
 
 .controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 8px 0 8px; }

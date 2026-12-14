@@ -3,36 +3,90 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>skills.yaml — one manifest, every agent</title>
-<meta name="description" content="skm installs the AI agent skills you declare in skills.yaml into Claude, Codex, Cursor, Copilot, Grok and Hermes, as symlinks, from one file you commit.">
+<title>skills.yaml — Agent skills, a registry, and skm</title>
+<meta name="description" content="Write reusable skills for your AI agents, share versioned packages in the registry, and install them with skm from one skills.yaml file.">
 <link rel="canonical" href="https://skills-yaml.tech/">
-<meta property="og:title" content="skills.yaml — one manifest, every agent">
-<meta property="og:description" content="Declare your agent skills once. skm links them into every agent directory in your project.">
+<meta property="og:title" content="skills.yaml — Agent skills, a registry, and skm">
+<meta property="og:description" content="Write reusable skills, share them through the registry, and install them across your project’s agents with skm.">
 <meta property="og:url" content="https://skills-yaml.tech/">
 <meta property="og:type" content="website">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="assets/style.css?v=9744fac2f0">
+<link rel="stylesheet" href="assets/style.css?v=5dbc7b8f03">
 </head>
-<body>
+<body class="home-page">
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="docs-header">
   <div class="docs-header-inner">
-    <a class="docs-logo" href="/">skills<span>.</span>yaml</a>
+    <a class="docs-logo" href="/" aria-current="page">skills<span>.</span>yaml</a>
     <nav aria-label="Primary">
-      <a href="#disk">How it works</a>
-      <a href="#manifest">Manifest</a>
-      <a href="#commands">Commands</a>
+      <a href="#workflow">How it works</a>
       <a href="catalog.html">Catalog</a>
       <a href="/learn/">Learn</a>
       <a href="guide.html">Guide</a>
+      <a href="#manifest">Manifest</a>
+      <a href="#commands">Commands</a>
       <a href="https://github.com/skills-yaml/skm">GitHub</a>
     </nav>
   </div>
 </header>
+
+<main id="main" tabindex="-1">
+  <section class="home-hero" aria-labelledby="home-title">
+    <div class="home-wrap home-hero-grid">
+      <div>
+        <h1 id="home-title">Share one workflow across your agents.</h1>
+        <p class="home-lead">Skills give your AI agents reusable instructions. The registry gives your team a place to share and version them. <code>skm</code> installs the versions your project declares in <code>skills.yaml</code>.</p>
+        <div class="home-actions">
+          <a class="home-button home-button-primary" href="#install">Install skm</a>
+          <a class="home-button" href="catalog.html">Browse the registry</a>
+        </div>
+      </div>
+
+      <figure class="home-diagram" aria-label="One manifest installs a pinned skill for three agents">
+        <div class="code home-manifest">
+          <div class="code-title">skills.yaml</div>
+          <pre><span class="k">name</span>: my-project
+<span class="k">agents</span>: [claude, codex, cursor]
+<span class="k">skills</span>:
+  - name: software-development/spec
+    version: <span class="a">1.0.0</span>
+    source: default</pre>
+        </div>
+        <div class="home-install-step"><code>skm install</code></div>
+        <ul class="home-agents" aria-label="Agents that receive the skill">
+          <li>Claude Code</li>
+          <li>Codex</li>
+          <li>Cursor</li>
+        </ul>
+        <figcaption>Each agent can load the same version of the skill.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="workflow" class="home-wrap home-section">
+    <h2>From a workflow to an installed skill</h2>
+    <div class="cards home-parts">
+      <section class="card home-part">
+        <h3>Skills</h3>
+        <p>Save a procedure you repeat, such as writing a spec or reviewing a change. Put the steps in <code>SKILL.md</code> and include any examples, templates or scripts the agent needs.</p>
+        <a href="/learn/">Learn to write a skill <span aria-hidden="true">→</span></a>
+      </section>
+      <section class="card home-part">
+        <h3>Registry</h3>
+        <p>Publish skills as versioned packages in Git. Browse existing releases, pin the one you tested, or install a bundle of related skills.</p>
+        <a href="guide.html#package">Publish a skill <span aria-hidden="true">→</span></a>
+      </section>
+      <section class="card home-part">
+        <h3>skm</h3>
+        <p>Declare the skills and agents for a project in <code>skills.yaml</code>. Run <code>skm install</code> to fetch the skills, link them into the supported agents’ folders and record the resolved versions.</p>
+        <a href="#disk">Set up a project <span aria-hidden="true">→</span></a>
+      </section>
+    </div>
+  </section>
 
 <div class="docs-shell">
 
@@ -59,23 +113,14 @@
     </ul>
   </nav>
 
-  <main id="main" class="docs-main">
+  <div class="docs-main">
     <article class="docs-page">
 
       <header class="docs-title">
         <p class="docs-crumb">Get started</p>
-        <h1>One manifest. Every agent.</h1>
-        <p class="docs-lead">This page explains how skm installs the agent skills you declare in one file into every agent your project uses.</p>
+        <h2 class="home-setup-title">Set up skm</h2>
+        <p class="docs-lead">Install the command, choose skills from your registry, and share your project’s setup with your team.</p>
       </header>
-
-      <p>You declare the skills your project needs in <code>skills.yaml</code> and commit it. skm resolves them from a registry and links them into Claude, Codex, Cursor, Copilot, Grok and Hermes, so every agent working in the repo reads the same instructions.</p>
-      <p>Skills are versioned folders in Git. You can pin one, follow <code>latest</code>, or track the maintainer's <code>default</code>. See also: <a href="https://github.com/skills-yaml/skm">skm</a> (GitHub).</p>
-
-      <div class="cards">
-        <a class="card" href="#install"><p class="card-title">Install skm</p><p>One command on macOS or Linux.</p></a>
-        <a class="card" href="catalog.html"><p class="card-title">Browse the catalog</p><p>Every published skill and metapackage.</p></a>
-        <a class="card" href="guide.html"><p class="card-title">Write a skill</p><p>Publish a package that works in every agent.</p></a>
-      </div>
 
       <section id="install">
         <h2>Install skm</h2>
@@ -342,7 +387,7 @@
 
       <p class="docs-footnote">skm and the registry are open source and MIT licensed.</p>
     </article>
-  </main>
+  </div>
 
   <aside class="docs-toc" aria-label="On this page">
     <p class="docs-toc-title">On this page</p>
@@ -357,6 +402,7 @@
   </aside>
 
 </div>
+</main>
 
 <script src="assets/site.js?v=c14a35b761" defer></script>
 </body>
