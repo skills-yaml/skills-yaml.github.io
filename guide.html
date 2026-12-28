@@ -176,7 +176,7 @@ task test     <span class="c"># runs the tests for the checks themselves</span><
             <p>If a check fails, its error message tells you which rule was broken. Search for that message in <a href="https://github.com/skills-yaml/registry/blob/main/scripts/validate_registry.py">validate_registry.py</a> to see exactly what the check looks for.</p>
             <div class="hint hint-warning" role="note">
               <svg class="hint-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.75 18 17H2z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M10 8v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="10" cy="14.4" r="0.95" fill="currentColor"/></svg>
-              <div><p>The checks confirm that a package is put together correctly, not that it is safe to use. Before you trust a skill, and especially one that includes scripts, read what it actually asks the agent to do.</p><p>The <code>skills-yaml/skill-reviewer</code> skill can guide you through that review. Install it with <code>skm add skills-yaml/skill-reviewer --source default</code>.</p></div>
+              <div><p>The checks confirm that a package is put together correctly, not that it is safe to use. Before you trust a skill, and especially one that includes scripts, read what it actually asks the agent to do.</p><p>The <code>skills-yaml/skill-reviewer</code> skill can guide you through that review. Add it with <code>skm add skills-yaml/skill-reviewer --registry default</code>, then run <code>skm install</code>.</p></div>
             </div>
           </li>
 
@@ -259,10 +259,10 @@ task test     <span class="c"># runs the tests for the checks themselves</span><
         <p>People add your skill to their project by name, and skm then links it into the skill folder of each agent they use:</p>
         <div class="code">
           <div class="code-title">Terminal<button class="copy" type="button">Copy</button></div>
-          <pre>skm add &lt;namespace&gt;/release-notes --source default
+          <pre>skm add &lt;namespace&gt;/release-notes --registry default
 skm install</pre>
         </div>
-        <p>skm 0.7.0 supports sixteen agents. Several of them read from the same shared folder, <code>.agents/skills</code>, and in that case skm creates a single link that all of them use.</p>
+        <p>skm 0.10.0 supports sixteen agents. Several of them read from the same shared folder, <code>.agents/skills</code>, and in that case skm creates a single link that all of them use.</p>
         <div class="table-wrap">
           <table class="dtable">
             <thead><tr><th scope="col">Agent</th><th scope="col">In a project</th><th scope="col">For your user account</th></tr></thead>
@@ -379,21 +379,19 @@ bundles:
 
       <section id="add-bundle">
         <h2>Add a bundle to a project</h2>
-        <p>With skm 0.7.0 or later, preview the bundle first, and then add it to the project:</p>
+        <p>These commands were checked with skm 0.10.0. In a project with a <code>skills.yaml</code>, refresh the registry cache, preview the bundle, add it, and then install it. The preview reads only the local cache:</p>
         <div class="code">
           <div class="code-title">Terminal<button class="copy" type="button">Copy</button></div>
-          <pre>skm add skills-yaml/authoring-toolkit --source default --kind bundle --dry-run
-skm add skills-yaml/authoring-toolkit --source default --kind bundle --yes</pre>
-        </div>
-        <p>The second command is equivalent to the following command:</p>
-        <div class="code">
-          <pre>skm bundle add skills-yaml/authoring-toolkit --source default --yes</pre>
+          <pre>skm cache refresh default
+skm add skills-yaml/authoring-toolkit --registry default --kind bundle --dry-run
+skm add skills-yaml/authoring-toolkit --registry default --kind bundle --yes
+skm install --yes</pre>
         </div>
         <p>To find published bundles, run <code>skm search</code>. It lists bundles and skills in one result list, sums up each bundle&rsquo;s member skills, and shows the <code>skm add</code> command for each result.</p>
-        <p>Adding a bundle writes each of its skills into <code>skills.yaml</code> as a separate entry, pinned to an exact version. From then on, those entries behave like any others, so <code>skm install</code>, <code>skm check</code> and version changes all work as usual.</p>
+        <p>Adding a bundle writes one entry with <code>kind: bundle</code> into <code>skills.yaml</code>. <code>skm install</code> then links each member skill and records its exact version in <code>skills.lock.yaml</code>.</p>
         <div class="hint hint-warning" role="note">
           <svg class="hint-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.75 18 17H2z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M10 8v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="10" cy="14.4" r="0.95" fill="currentColor"/></svg>
-          <div><p>skm does not remember that the entries came from a bundle, so it will not update them automatically if the bundle changes later.</p></div>
+          <div><p>The bundle entry follows the registry, so its members can change. <code>skm cache refresh</code> followed by <code>skm install</code> picks up the current ones. To stay on an exact version of a skill, add that skill on its own and pin it.</p></div>
         </div>
       </section>
 

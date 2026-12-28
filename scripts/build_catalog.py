@@ -293,7 +293,7 @@ def metapackage_row_html(metapackage):
             <h3 class="entry-name"><a href="{html.escape(metapackage['page'])}">{html.escape(metapackage['name'])}</a></h3>
             <p class="entry-path"><span>{html.escape(metapackage['scope'])}/</span>{html.escape(metapackage['name'])}</p>
           </div>
-          <p class="entry-desc">{html.escape(plural(len(members), 'skill'))} from the <code>{html.escape(metapackage['scope'])}</code> scope, each pinned to an exact version: {html.escape(shown)}.</p>
+          <p class="entry-desc">{html.escape(plural(len(members), 'skill'))} from the <code>{html.escape(metapackage['scope'])}</code> scope: {html.escape(shown)}.</p>
           <p class="entry-more"><a href="{html.escape(metapackage['page'])}">See all {html.escape(plural(len(members), 'skill'))}</a></p>
           <p class="entry-add"><code>{html.escape(command)}</code><button class="copy" type="button" data-copy="{html.escape(command)}">Copy</button></p>
         </article>"""
@@ -396,8 +396,13 @@ def metapackage_page_html(metapackage):
 
       <section id="add">
         <h2>Add it to your project</h2>
-        <p>Adding a metapackage requires skm 0.7.0 or later.</p>
+        <p>These commands were checked with skm 0.10.0. Run them in a project that has a <code>skills.yaml</code>.</p>
         <ol class="stepper">
+          <li class="step">
+            <h4>Refresh the registry cache</h4>
+            <p>The preview reads only the local cache, so fetch the registry first:</p>
+            <p class="entry-add"><code>skm cache refresh</code><button class="copy" type="button" data-copy="skm cache refresh">Copy</button></p>
+          </li>
           <li class="step">
             <h4>Preview the change</h4>
             <p>This command shows what would be added, without changing anything:</p>
@@ -408,10 +413,15 @@ def metapackage_page_html(metapackage):
             <p>This command adds it:</p>
             <p class="entry-add"><code>{html.escape(command)}</code><button class="copy" type="button" data-copy="{html.escape(command)}">Copy</button></p>
           </li>
+          <li class="step">
+            <h4>Install the skills</h4>
+            <p>This command links the skills into your agents:</p>
+            <p class="entry-add"><code>skm install</code><button class="copy" type="button" data-copy="skm install">Copy</button></p>
+          </li>
         </ol>
         <div class="hint hint-info" role="note">
           <svg class="hint-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="10" cy="6.4" r="1" fill="currentColor"/></svg>
-          <div><p>skm writes each skill into <code>skills.yaml</code> as its own entry, pinned to the version listed below.</p></div>
+          <div><p>skm writes the metapackage into <code>skills.yaml</code> as one entry. <code>skm install</code> records the exact version of each skill in <code>skills.lock.yaml</code>.</p></div>
         </div>
       </section>
 

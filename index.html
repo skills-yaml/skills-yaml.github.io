@@ -171,7 +171,7 @@
           </li>
           <li class="step">
             <h4>Commit the manifest and the lockfile</h4>
-            <p>Commit <code>skills.yaml</code> and <code>skills.lock.yaml</code>. The lockfile records the resolved versions, integrity hashes and every path skm manages, so a second install on another machine is byte-for-byte identical.</p>
+            <p>Commit <code>skills.yaml</code> and <code>skills.lock.yaml</code>. The lockfile records the resolved skills, their sources and versions, and every path skm manages. Pin exact versions in <code>skills.yaml</code> when every machine must install the same release.</p>
           </li>
         </ol>
 
@@ -245,7 +245,7 @@
           <dt><code>path</code></dt>
           <dd>Points at a folder in the repo instead of a registry. Useful for a skill that is not ready to publish.</dd>
           <dt><code>skills.lock.yaml</code></dt>
-          <dd>Written by <code>skm install</code>, committed by you. It records the resolved versions, integrity hashes and every path skm manages.</dd>
+          <dd>Written by <code>skm install</code>, committed by you. It records the resolved skills, their sources and versions, and every path skm manages.</dd>
         </dl>
         <div class="hint hint-warning" role="note">
           <svg class="hint-icon" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.75 18 17H2z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M10 8v4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="10" cy="14.4" r="0.95" fill="currentColor"/></svg>
@@ -255,10 +255,10 @@
 
       <section id="commands">
         <h2>Commands</h2>
-        <p>One binary, no daemon, and no project scaffolding beyond the manifest. These are the commands in skm 0.7.0.</p>
+        <p>One binary, no daemon, and no project scaffolding beyond the manifest. These are the commands in skm 0.10.0.</p>
         <div class="hint hint-info" role="note">
           <svg class="hint-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 9v5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="10" cy="6.4" r="1" fill="currentColor"/></svg>
-          <div><p>Add <code>--global</code> to <code>install</code>, <code>list</code> or <code>check</code> to work in your home directory instead of the project. Add <code>--json</code> to <code>install</code>, <code>search</code>, <code>versions</code> or a bundle add when a script needs to read the result.</p></div>
+          <div><p>Add <code>--global</code> to <code>install</code>, <code>list</code> or <code>check</code> to work in your home directory instead of the project. Add <code>--json</code> to <code>install</code>, <code>search</code>, <code>add</code> or <code>skill versions</code> when a script needs to read the result.</p></div>
         </div>
 
         <h3>Set up</h3>
@@ -268,8 +268,8 @@
             <tbody>
               <tr><th scope="row"><code>skm init</code></th><td>Creates or edits <code>skills.yaml</code> through a series of prompts, lets you search your registries for skills, and shows the finished file before saving it. <code>--non-interactive</code> writes a default manifest for scripts.</td></tr>
               <tr><th scope="row"><code>skm search &lt;query&gt;</code></th><td>Searches your registries for skills and bundles in one list. Each result shows its version, description and registry, and the <code>skm add</code> command for it. Search never changes your project. <code>--registry</code> searches a single registry, and <code>--limit</code> caps the number of results.</td></tr>
-              <tr><th scope="row"><code>skm add &lt;skill&gt;</code></th><td>Adds one skill to the manifest and links it. <code>--path</code> adds a skill from a local folder.</td></tr>
-              <tr><th scope="row"><code>skm add &lt;bundle&gt;</code></th><td>Adds every skill in a published bundle, each pinned to an exact version, as one change that is rolled back if any part fails. <code>--dry-run</code> shows what would change, and <code>--yes</code> applies it. Add <code>--kind bundle</code> when a skill has the same name.</td></tr>
+              <tr><th scope="row"><code>skm add &lt;skill&gt;</code></th><td>Adds one skill to the manifest. Run <code>skm install</code> afterwards to link it. <code>--path</code> adds a skill from a local folder.</td></tr>
+              <tr><th scope="row"><code>skm add &lt;bundle&gt;</code></th><td>Adds a published bundle to the manifest as one entry. Run <code>skm install</code> afterwards to link its skills and record their exact versions in the lockfile. <code>--dry-run</code> shows what would change and needs a cached registry, so run <code>skm cache refresh</code> first. <code>--yes</code> applies it without asking. Add <code>--kind bundle</code> when a skill has the same name.</td></tr>
               <tr><th scope="row"><code>skm remove &lt;skill&gt;</code></th><td>Removes a skill from the manifest and unlinks it. <code>--dry-run</code> shows what would be removed.</td></tr>
             </tbody>
           </table>
@@ -280,10 +280,10 @@
           <table class="dtable dtable-commands">
             <thead><tr><th scope="col">Command</th><th scope="col">What it does</th></tr></thead>
             <tbody>
-              <tr><th scope="row"><code>skm install</code></th><td>Resolves every skill, checks each target before writing, links them, then writes the lockfile. <code>--dry-run</code> shows every write first, and <code>--yes</code> applies without asking.</td></tr>
+              <tr><th scope="row"><code>skm install</code></th><td>Resolves every skill, checks each target before writing, links them, then writes the lockfile. <code>--dry-run</code> shows every write first, once <code>skm cache refresh</code> has fetched the registry, and <code>--yes</code> applies without asking.</td></tr>
               <tr><th scope="row"><code>skm list</code></th><td>Reports link status, including sources that went missing and links that point somewhere wrong.</td></tr>
               <tr><th scope="row"><code>skm check</code></th><td>Verifies sources, <code>SKILL.md</code> files and symlink targets. Run it in CI.</td></tr>
-              <tr><th scope="row"><code>skm update</code></th><td>Updates the <code>skm</code> binary itself. <code>--check</code> only reports whether a new release is available, and <code>--channel prod|development</code> switches release channel.</td></tr>
+              <tr><th scope="row"><code>skm self check</code>, <code>skm self upgrade</code></th><td>Checks for a newer <code>skm</code> binary, or installs it. <code>--channel prod|development</code> selects the release channel.</td></tr>
             </tbody>
           </table>
         </div>
@@ -293,9 +293,9 @@
           <table class="dtable dtable-commands">
             <thead><tr><th scope="col">Command</th><th scope="col">What it does</th></tr></thead>
             <tbody>
-              <tr><th scope="row"><code>skm versions &lt;skill&gt;</code></th><td>Lists the releases a registry offers for one skill. <code>--pre</code> includes prereleases.</td></tr>
-              <tr><th scope="row"><code>skm use &lt;skill&gt;@&lt;version&gt;</code></th><td>Switches a skill to a specific version and re-links it. <code>--dry-run</code> shows the change first.</td></tr>
-              <tr><th scope="row"><code>skm update-skill &lt;skill&gt;</code></th><td>Moves a skill to its newest release and re-links it.</td></tr>
+              <tr><th scope="row"><code>skm skill versions &lt;skill&gt;</code></th><td>Lists the releases a registry offers for one skill. <code>--pre</code> includes prereleases.</td></tr>
+              <tr><th scope="row"><code>skm skill use &lt;skill&gt;@v&lt;version&gt;</code></th><td>Switches a skill to a specific version and re-links it. Run <code>skm install</code> afterwards if its dependencies changed. <code>--dry-run</code> shows the change first.</td></tr>
+              <tr><th scope="row"><code>skm skill upgrade &lt;skill&gt;</code></th><td>Moves a pinned skill to its newest release and re-links it. <code>skm skill outdated --refresh</code> lists the skills that have one.</td></tr>
             </tbody>
           </table>
         </div>
@@ -306,7 +306,7 @@
             <thead><tr><th scope="col">Command</th><th scope="col">What it does</th></tr></thead>
             <tbody>
               <tr><th scope="row"><code>skm dev link &lt;path&gt;</code></th><td>Links a skill you are editing straight from disk, so you can try it in your agents before publishing.</td></tr>
-              <tr><th scope="row"><code>skm dev list</code>, <code>show</code>, <code>mode</code></th><td>Shows what is linked in development, and turns development mode on or off.</td></tr>
+              <tr><th scope="row"><code>skm dev list</code>, <code>show</code></th><td>Shows what is linked in development.</td></tr>
               <tr><th scope="row"><code>skm dev unlink &lt;skill&gt;</code></th><td>Removes a development link.</td></tr>
             </tbody>
           </table>
